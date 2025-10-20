@@ -12,10 +12,26 @@ function createTree(array) {
     return node;
   }
 
+  function getSuccessor(node) {
+    node = node.right;
+    while (node != null && node.left != null) node = node.left;
+    return node;
+  }
+
   function deleteNode(node, value) {
-    if (value === node.data) node = null;
-    else if (value < node.data) node.left = deleteNode(node.left, value);
-    else node.right = deleteNode(node.right, value);
+    if (node === null) return node;
+    if (node.data > value) node.left = deleteNode(node.left, value);
+    else if (node.data < value) node.right = deleteNode(node.right, value);
+    else {
+      //node with 0 or 1 child
+      if (node.left === null) return node.right;
+      if (node.right === null) return node.left;
+      //node with 2 children
+      const successor = getSuccessor(node);
+      node.data = successor.data;
+      node.right = deleteNode(node.right, successor.data);
+    }
+
     return node;
   }
 
@@ -62,5 +78,5 @@ const array = [1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324];
 const tree = createTree(array);
 
 tree.insertNode(tree.root, 2);
-tree.deleteNode(tree.root, 2);
+tree.deleteNode(tree.root, 67);
 prettyPrint(tree.root);
