@@ -5,14 +5,21 @@ function createNode(data, left = null, right = null) {
 function createTree(array) {
   const root = buildTree(array);
 
-  function insert(node, value) {
+  function insertNode(node, value) {
     if (node === null) return createNode(value);
-    if (value < node.data) node.left = insert(node.left, value);
-    else node.right = insert(node.right, value);
+    if (value < node.data) node.left = insertNode(node.left, value);
+    else node.right = insertNode(node.right, value);
     return node;
   }
 
-  return { root, insert };
+  function deleteNode(node, value) {
+    if (value === node.data) node = null;
+    else if (value < node.data) node.left = deleteNode(node.left, value);
+    else node.right = deleteNode(node.right, value);
+    return node;
+  }
+
+  return { root, insertNode, deleteNode };
 }
 
 function compareNumbers(a, b) {
@@ -54,6 +61,6 @@ const prettyPrint = (node, prefix = "", isLeft = true) => {
 const array = [1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324];
 const tree = createTree(array);
 
-tree.insert(tree.root, 2);
-
+tree.insertNode(tree.root, 2);
+tree.deleteNode(tree.root, 2);
 prettyPrint(tree.root);
