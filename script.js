@@ -36,7 +36,14 @@ function createTree(array) {
     return node;
   }
 
-  return { root, insertNode, deleteNode };
+  function findNode(node, value) {
+    if (node === null) return node;
+    if (node.data > value) node.left = findNode(node.left, value);
+    else if (node.data < value) node.right = findNode(node.right, value);
+    else console.log(node);
+  }
+
+  return { root, insertNode, deleteNode, findNode };
 }
 
 function compareNumbers(a, b) {
@@ -79,5 +86,4 @@ const array = [1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324];
 const tree = createTree(array);
 
 tree.insertNode(tree.root, 2);
-tree.deleteNode(tree.root, 67);
 prettyPrint(tree.root);
