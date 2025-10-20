@@ -11,7 +11,9 @@ function createTree(array) {
     else node.right = insertNode(node.right, value);
     return node;
   }
-
+  //helper function to find a replacement node
+  //go to the right & find the smallest value,
+  //which will be all the way left in that subtree
   function getSuccessor(node) {
     node = node.right;
     while (node != null && node.left != null) node = node.left;
@@ -31,7 +33,6 @@ function createTree(array) {
       node.data = successor.data;
       node.right = deleteNode(node.right, successor.data);
     }
-
     return node;
   }
 
