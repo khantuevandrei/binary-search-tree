@@ -38,9 +38,10 @@ function createTree(array) {
 
   function findNode(node, value) {
     if (node === null) return node;
-    if (node.data > value) node.left = findNode(node.left, value);
-    else if (node.data < value) node.right = findNode(node.right, value);
-    else console.log(node);
+    if (node.data > value) return (node.left = findNode(node.left, value));
+    else if (node.data < value)
+      return (node.right = findNode(node.right, value));
+    else return node;
   }
 
   return { root, insertNode, deleteNode, findNode };
