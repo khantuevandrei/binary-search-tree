@@ -3,7 +3,7 @@ function createNode(data, left = null, right = null) {
 }
 
 function createTree(array) {
-  const root = buildTree(array);
+  let root = buildTree(array);
 
   function insertNode(node, value) {
     if (node === null) return createNode(value);
@@ -133,6 +133,14 @@ function createTree(array) {
     return { isBalanced: true, height: currentHeight };
   }
 
+  function rebalance() {
+    const newArray = [];
+    levelOrderForEach(tree.root, (item) => {
+      newArray.push(item.data);
+    });
+    tree.root = buildTree(newArray);
+  }
+
   return {
     root,
     insertNode,
@@ -146,6 +154,7 @@ function createTree(array) {
     height,
     depth,
     isBalanced,
+    rebalance,
   };
 }
 
@@ -189,5 +198,7 @@ const array = [
   1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324, 2, 15, 22, 34, 41,
 ];
 const tree = createTree(array);
+tree.insertNode(tree.root, 7454);
+tree.insertNode(tree.root, 8000);
 
 prettyPrint(tree.root);
