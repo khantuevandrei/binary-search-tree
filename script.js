@@ -46,18 +46,39 @@ function createTree(array) {
 
   function inOrderForEach(node, cb) {
     if (!cb) throw new Error("Provide a callback");
-    let queue = [];
-    //visit node, print it & enqueue its children
-    if (node.left) levelOrderForEach(node.left, cb);
+    if (node.left) inOrderForEach(node.left, cb);
     cb(node);
-    if (node.right) levelOrderForEach(node.right, cb);
+    if (node.right) inOrderForEach(node.right, cb);
+  }
+
+  function preOrderForEach(node, cb) {
+    if (!cb) throw new Error("Provide a callback");
+    cb(node);
+    if (node.left) preOrderForEach(node.left, cb);
+    if (node.right) preOrderForEach(node.right, cb);
+  }
+
+  function postOrderForEach(node, cb) {
+    if (!cb) throw new Error("Provide a callback");
+    if (node.left) postOrderForEach(node.left, cb);
+    if (node.right) postOrderForEach(node.right, cb);
+    cb(node);
   }
 
   function print(item) {
     console.log(item.data);
   }
 
-  return { root, insertNode, deleteNode, findNode, inOrderForEach, print };
+  return {
+    root,
+    insertNode,
+    deleteNode,
+    findNode,
+    inOrderForEach,
+    preOrderForEach,
+    postOrderForEach,
+    print,
+  };
 }
 
 function compareNumbers(a, b) {
