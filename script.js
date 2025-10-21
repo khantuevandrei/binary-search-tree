@@ -44,7 +44,20 @@ function createTree(array) {
     else return node;
   }
 
-  return { root, insertNode, deleteNode, findNode };
+  function inOrderForEach(node, cb) {
+    if (!cb) throw new Error("Provide a callback");
+    let queue = [];
+    //visit node, print it & enqueue its children
+    if (node.left) levelOrderForEach(node.left, cb);
+    cb(node);
+    if (node.right) levelOrderForEach(node.right, cb);
+  }
+
+  function print(item) {
+    console.log(item.data);
+  }
+
+  return { root, insertNode, deleteNode, findNode, inOrderForEach, print };
 }
 
 function compareNumbers(a, b) {
