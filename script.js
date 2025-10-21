@@ -194,11 +194,38 @@ const prettyPrint = (node, prefix = "", isLeft = true) => {
   }
 };
 
-const array = [
-  1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324, 2, 15, 22, 34, 41,
-];
-const tree = createTree(array);
-tree.insertNode(tree.root, 7454);
-tree.insertNode(tree.root, 8000);
+function makeRandomArray(num) {
+  const result = [];
+  for (let i = 0; i < num; i++) {
+    result.push(Math.floor(Math.random() * 100));
+  }
+  return result;
+}
+
+const tree = createTree(makeRandomArray(20));
 
 prettyPrint(tree.root);
+
+console.log(tree.isBalanced(tree.root));
+
+console.log(tree.levelOrderForEach(tree.root, tree.print));
+console.log(tree.postOrderForEach(tree.root, tree.print));
+console.log(tree.preOrderForEach(tree.root, tree.print));
+
+tree.insertNode(tree.root, 101);
+tree.insertNode(tree.root, 120);
+tree.insertNode(tree.root, 133);
+
+prettyPrint(tree.root);
+
+console.log(tree.isBalanced(tree.root));
+
+tree.rebalance();
+
+prettyPrint(tree.root);
+
+console.log(tree.isBalanced(tree.root));
+
+tree.levelOrderForEach(tree.root, tree.print);
+tree.postOrderForEach(tree.root, tree.print);
+tree.preOrderForEach(tree.root, tree.print);
