@@ -113,6 +113,26 @@ function createTree(array) {
     return depth + 1;
   }
 
+  function isBalanced(node) {
+    const result = checkBalance(node);
+    return result.isBalanced;
+  }
+
+  function checkBalance(node) {
+    if (node === null) return { isBalanced: true, height: 0 };
+    const left = checkBalance(node.left);
+    const right = checkBalance(node.right);
+    //if either is unbalanced
+    if (!left.isBalanced || !right.isBalanced)
+      return { isBalanced: false, height: 0 };
+    //if height differs too much
+    if (Math.abs(left.height - right.height) > 1)
+      return { isBalanced: false, height: 0 };
+    //if all good, then return the new height
+    const currentHeight = Math.max(left.height, right.height) + 1;
+    return { isBalanced: true, height: currentHeight };
+  }
+
   return {
     root,
     insertNode,
@@ -125,6 +145,7 @@ function createTree(array) {
     print,
     height,
     depth,
+    isBalanced,
   };
 }
 
@@ -164,8 +185,9 @@ const prettyPrint = (node, prefix = "", isLeft = true) => {
   }
 };
 
-const array = [1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324];
+const array = [
+  1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324, 2, 15, 22, 34, 41,
+];
 const tree = createTree(array);
 
-tree.insertNode(tree.root, 2);
 prettyPrint(tree.root);
