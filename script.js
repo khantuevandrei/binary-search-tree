@@ -38,10 +38,9 @@ function createTree(array) {
 
   function findNode(node, value) {
     if (node === null) return node;
-    if (node.data > value) return (node.left = findNode(node.left, value));
-    else if (node.data < value)
-      return (node.right = findNode(node.right, value));
-    else return node;
+    if (node.data > value) return findNode(node.left, value);
+    else if (node.data < value) return findNode(node.right, value);
+    return node;
   }
 
   function levelOrderForEach(node, cb) {
@@ -83,6 +82,20 @@ function createTree(array) {
     console.log(item.data);
   }
 
+  function height(value) {
+    let node = findNode(tree.root, value);
+    if (node === null) return null;
+    const height = findHeight(node);
+    return height - 1;
+  }
+
+  function findHeight(node) {
+    if (node === null) return 0;
+    heightLeft = findHeight(node.left);
+    heightRight = findHeight(node.right);
+    return heightLeft > heightRight ? heightLeft + 1 : heightRight + 1;
+  }
+
   return {
     root,
     insertNode,
@@ -93,6 +106,7 @@ function createTree(array) {
     preOrderForEach,
     postOrderForEach,
     print,
+    height,
   };
 }
 
