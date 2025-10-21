@@ -44,6 +44,20 @@ function createTree(array) {
     else return node;
   }
 
+  function levelOrderForEach(node, cb) {
+    if (!cb) throw new Error("Provide a callback");
+    if (node === null) return;
+    let queue = [];
+    queue.push(node);
+
+    while (queue.length > 0) {
+      cb(queue[0]);
+      if (queue[0].left) queue.push(queue[0].left);
+      if (queue[0].right) queue.push(queue[0].right);
+      queue.shift();
+    }
+  }
+
   function inOrderForEach(node, cb) {
     if (!cb) throw new Error("Provide a callback");
     if (node.left) inOrderForEach(node.left, cb);
@@ -74,6 +88,7 @@ function createTree(array) {
     insertNode,
     deleteNode,
     findNode,
+    levelOrderForEach,
     inOrderForEach,
     preOrderForEach,
     postOrderForEach,
