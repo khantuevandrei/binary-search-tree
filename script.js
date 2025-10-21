@@ -82,6 +82,7 @@ function createTree(array) {
     console.log(item.data);
   }
 
+  //find number of edges in the longest path from that node to a leaf node
   function height(value) {
     let node = findNode(tree.root, value);
     if (node === null) return null;
@@ -91,9 +92,25 @@ function createTree(array) {
 
   function findHeight(node) {
     if (node === null) return 0;
-    heightLeft = findHeight(node.left);
-    heightRight = findHeight(node.right);
+    let heightLeft = findHeight(node.left);
+    let heightRight = findHeight(node.right);
     return heightLeft > heightRight ? heightLeft + 1 : heightRight + 1;
+  }
+
+  //find depth of the node containing the given value
+  function depth(value) {
+    let node = findNode(tree.root, value);
+    if (node === null) return null;
+    const depth = findDepth(tree.root, value);
+    return depth - 1;
+  }
+
+  function findDepth(node, value) {
+    if (node === null) return node;
+    let depth = 0;
+    if (node.data > value) depth = findDepth(node.left, value);
+    else if (node.data < value) depth = findDepth(node.right, value);
+    return depth + 1;
   }
 
   return {
@@ -107,6 +124,7 @@ function createTree(array) {
     postOrderForEach,
     print,
     height,
+    depth,
   };
 }
 
